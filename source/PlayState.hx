@@ -27,19 +27,20 @@ class PlayState extends FlxState
 		add(block);
 		add(dude);
 
-		var effect = new PaletteSwapEffect();
+		var mario = new PaletteSwapEffect();
+		var luigi = new PaletteSwapEffect();
 		// PALETTE_FILE is a png with the original palette at x=0, each swap palette at x=1+
 		var palettes = PaletteSwapEffect.loadPalettesFromFile(Assets.getImagePath('palettes'));
-		var paletteIndex = 1;
-		effect.palette = palettes[0];
-		effect.swapPalette = palettes[paletteIndex];
-		effect.isPaletteSwapActive = true;
+		mario.palette = palettes[0];
+		mario.swapPalette = palettes[1];
+		mario.isPaletteSwapActive = true;
+		luigi.palette = palettes[0];
+		luigi.swapPalette = palettes[2];
+		luigi.isPaletteSwapActive = true;
 
-		block.shader = effect.shader;
+		block.shader = mario.shader;
 
-		paletteIndex++;
-		effect.swapPalette = palettes[paletteIndex];
-		dude.shader = effect.shader;
+		dude.shader = luigi.shader;
 
 		super.create();
 	}
