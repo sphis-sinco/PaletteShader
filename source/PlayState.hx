@@ -37,8 +37,8 @@ class PlayState extends FlxState
 		mario.palette = palettes[0];
 		luigi.palette = palettes[0];
 
-		mario.swapPalette = palettes[1];
-		luigi.swapPalette = palettes[2];
+		mario.swapPalette = palettes[0];
+		luigi.swapPalette = palettes[1];
 
 		mario.isPaletteSwapActive = true;
 		luigi.isPaletteSwapActive = true;
