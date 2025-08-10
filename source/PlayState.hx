@@ -4,6 +4,7 @@ import effects.PaletteSwapShader.PaletteSwapEffect;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.FlxState;
+import flixel.util.FlxColor;
 
 class PlayState extends FlxState
 {
@@ -29,17 +30,20 @@ class PlayState extends FlxState
 
 		var mario = new PaletteSwapEffect();
 		var luigi = new PaletteSwapEffect();
+
 		// PALETTE_FILE is a png with the original palette at x=0, each swap palette at x=1+
 		var palettes = PaletteSwapEffect.loadPalettesFromFile(Assets.getImagePath('palettes'));
+
 		mario.palette = palettes[0];
-		mario.swapPalette = palettes[1];
-		mario.isPaletteSwapActive = true;
 		luigi.palette = palettes[0];
+
+		mario.swapPalette = palettes[1];
 		luigi.swapPalette = palettes[2];
+
+		mario.isPaletteSwapActive = true;
 		luigi.isPaletteSwapActive = true;
 
 		block.shader = mario.shader;
-
 		dude.shader = luigi.shader;
 
 		super.create();
