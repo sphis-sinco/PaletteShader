@@ -1,5 +1,6 @@
 package;
 
+import effects.PaletteSwapShader.PaletteSwapEffect;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.FlxState;
@@ -25,6 +26,20 @@ class PlayState extends FlxState
 
 		add(block);
 		add(dude);
+
+		var effect = new PaletteSwapEffect();
+		// PALETTE_FILE is a png with the original palette at x=0, each swap palette at x=1+
+		var palettes = PaletteSwapEffect.loadPalettesFromFile(Assets.getAssetPath('images/palettes'));
+		var paletteIndex = 1;
+		effect.palette = palettes[0];
+		effect.swapPalette = palettes[paletteIndex];
+		effect.isPaletteSwapActive = true;
+
+		block.shader = effect.shader;
+
+		paletteIndex++;
+		effect.swapPalette = palettes[paletteIndex];
+		dude.shader = effect.shader;
 
 		super.create();
 	}
