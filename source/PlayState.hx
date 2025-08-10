@@ -29,7 +29,7 @@ class PlayState extends FlxState
 
 		var effect = new PaletteSwapEffect();
 		// PALETTE_FILE is a png with the original palette at x=0, each swap palette at x=1+
-		var palettes = PaletteSwapEffect.loadPalettesFromFile(Assets.getAssetPath('images/palettes'));
+		var palettes = PaletteSwapEffect.loadPalettesFromFile(Assets.getImagePath('palettes'));
 		var paletteIndex = 1;
 		effect.palette = palettes[0];
 		effect.swapPalette = palettes[paletteIndex];
